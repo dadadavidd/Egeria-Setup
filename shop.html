@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <title>Shop — Egeria Network</title>
+  <meta name="description" content="Jelajahi katalog layanan setup Minecraft server dari Egeria Network.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">EGERIA<span>.</span></a>
+
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="#packages">Paket Server</a>
+      <a href="#services" class="active">Layanan</a>
+      <a href="#warranty">Garansi</a>
+      <a href="profile.html">Profil</a>
+      <a href="index.html#contact">Support</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="account-button" id="accountButton" type="button" onclick="openAuthModal()">Masuk</button>
+      <button class="cart-button" onclick="toggleCart(true)">
+        <span>🛒</span>
+        <span class="cart-label">Keranjang</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="shop-hero" id="home">
+  <div class="container">
+    <a class="back-link" href="index.html">← Kembali ke beranda</a>
+    <div class="eyebrow">EGERIA NETWORK / SERVICE CATALOG</div>
+    <h1>Build your server.<br><span>Your way.</span></h1>
+    <p>Temukan konfigurasi, plugin, dan fitur custom untuk kebutuhan server Minecraft kamu.</p>
+  </div>
+</section>
+
+  <section class="section package-section" id="packages">
+    <div class="container">
+      <div class="package-intro">
+        <div class="package-intro-copy">
+          <div class="eyebrow">PAKET SERVER</div>
+          <h2>Setup server,<br><span>lebih praktis.</span></h2>
+          <p>Paket berisi beberapa fitur yang sudah disusun untuk kebutuhan server survival. Pilih paket, cek isinya, lalu tambahkan ke keranjang.</p>
+        </div>
+        <div class="package-bag-visual" aria-label="Ilustrasi tas belanja berisi foto dunia Minecraft">
+          <div class="bag-handle"></div>
+          <div class="bag-body">
+            <img class="bag-photo bag-photo-main" src="https://staticg.sportskeeda.com/editor/2024/02/36a54-17085753523284-1920.jpg" alt="Tangkapan layar desa Minecraft" loading="lazy">
+            <img class="bag-photo bag-photo-small" src="https://staticg.sportskeeda.com/editor/2022/03/4f1b8-16482813837384-1920.jpg" alt="Tangkapan layar desa Minecraft di antara pegunungan" loading="lazy">
+            <span class="bag-stamp">EGERIA<br>SERVER KIT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="package-list-heading" id="package-list">
+        <div>
+          <div class="eyebrow">PILIH SESUAI KEBUTUHAN</div>
+          <h2>Paket yang tersedia</h2>
+        </div>
+        <p>Rincian fitur bisa dilihat sebelum dimasukkan ke keranjang.</p>
+      </div>
+
+      <div class="package-grid">
+        <article class="package-card package-economy">
+          <div class="package-card-image">
+            <img src="https://staticg.sportskeeda.com/editor/2024/02/36a54-17085753523284-1920.jpg" alt="Desa dan area pertanian Minecraft" loading="lazy">
+            <span class="package-image-label">SURVIVAL ECONOMY</span>
+          </div>
+          <div class="package-card-content">
+            <div class="package-card-top"><span class="package-count">16 fitur</span><span class="package-type">SURVIVAL</span></div>
+            <h3>Survival Economy</h3>
+            <p class="package-description">Untuk server survival yang memakai sistem ekonomi dan fitur multiplayer.</p>
+            <div class="package-price-row">
+              <div class="package-price">Rp100.000 <small>/ paket</small></div>
+              <span class="package-price-note">Harga paket</span>
+            </div>
+            <div class="package-feature-title">Isi paket</div>
+            <ul class="package-features">
+              <li>Lobby</li><li>ShopGUI</li><li>Vault</li><li>RTP</li><li>Land Claim</li><li>Skills</li><li>Rank &amp; Permission</li><li>Geyser (Crossplay)</li><li>Auction House</li><li>Trade</li><li>Essentials</li><li>NPC</li><li>Lag Fixer</li><li>WorldEdit</li><li>WorldGuard</li><li>Multiverse Core</li>
+            </ul>
+            <button class="btn btn-primary package-add" type="button" onclick="addPackageToCart('survival-economy')">Tambah ke keranjang <span>+</span></button>
+          </div>
+        </article>
+
+        <article class="package-card package-anarchy">
+          <div class="package-card-image">
+            <img src="https://staticg.sportskeeda.com/editor/2022/03/4f1b8-16482813837384-1920.jpg" alt="Desa Minecraft di antara dua pegunungan" loading="lazy">
+            <span class="package-image-label">SURVIVAL ANARCHY</span>
+          </div>
+          <div class="package-card-content">
+            <div class="package-card-top"><span class="package-count">12 fitur</span><span class="package-type">ANARCHY</span></div>
+            <h3>Survival Anarchy</h3>
+            <p class="package-description">Untuk server anarchy dengan fitur dasar untuk memulai dunia survival.</p>
+            <div class="package-price-row">
+              <div class="package-price">Rp75.000 <small>/ paket</small></div>
+              <span class="package-price-note">Harga paket</span>
+            </div>
+            <div class="package-feature-title">Isi paket</div>
+            <ul class="package-features">
+              <li>Lobby</li><li>RTP</li><li>Skills</li><li>Rank</li><li>Geyser (Crossplay)</li><li>Rank &amp; Permission</li><li>Essentials</li><li>NPC</li><li>Lag Fixer</li><li>WorldEdit</li><li>WorldGuard</li><li>Multiverse Core</li>
+            </ul>
+            <button class="btn btn-primary package-add" type="button" onclick="addPackageToCart('survival-anarchy')">Tambah ke keranjang <span>+</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="package-image-credit">Gambar Minecraft: <a href="https://www.sportskeeda.com/minecraft/all-minecraft-updates-major-features" target="_blank" rel="noopener">Sportskeeda</a> dan <a href="https://www.sportskeeda.com/minecraft/5-prettiest-seeds-minecraft-1-18-2" target="_blank" rel="noopener">Sportskeeda</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">OUR SERVICES</div>
+          <h2>Find what your server needs.</h2>
+          <p>Pilih layanan yang kamu butuhkan. Kamu bebas menggabungkan beberapa layanan dalam satu pesanan.</p>
+        </div>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari plugin atau layanan..." autocomplete="off">
+        </div>
+
+        <select class="category-select" id="categorySelect">
+          <option value="all">Semua kategori</option>
+        </select>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <div class="catalog-info">
+        <span id="resultCount">Memuat layanan...</span>
+        <span>Harga dalam IDR</span>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="warranty">
+    <div class="container">
+      <div class="warranty">
+        <div>
+          <div class="eyebrow">OUR COMMITMENT</div>
+          <h2>30 DAYS <span>WARRANTY.</span></h2>
+          <p>Setiap pesanan mendapatkan garansi selama 30 hari sejak pengerjaan diselesaikan.</p>
+        </div>
+
+        <ul>
+          <li>Berlaku untuk bug atau masalah yang berasal dari pengerjaan penjual.</li>
+          <li>Tidak berlaku untuk kerusakan akibat perubahan konfigurasi oleh pihak lain.</li>
+          <li>Lisensi plugin berbayar tidak termasuk kecuali disepakati.</li>
+        </ul>
+      </div>
+
+      <div class="custom-request" id="contact">
+        <div>
+          <h3>Need something custom?</h3>
+          <p>Tidak menemukan fitur yang kamu cari? Hubungi kami untuk request plugin, fitur, atau konfigurasi custom.</p>
+        </div>
+        <a href="https://discord.gg/Efv6kYM3P" class="btn btn-secondary">Hubungi kami ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="brand" href="index.html">EGERIA<span>.</span></a>
+    <p>© 2026 Egeria Network. Minecraft Server Services.</p>
+    <p>Built for better Minecraft experiences.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Cart <span style="color:var(--accent)">.</span></h2>
+    <button class="close-cart" onclick="toggleCart(false)" aria-label="Tutup keranjang">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total pesanan</span>
+      <strong id="cartTotal">Rp0</strong>
+    </div>
+    <button class="btn btn-primary" onclick="copyOrder()">Salin Detail Pesanan ↗</button>
+    <p class="cart-note">Detail pesanan akan disalin agar dapat dikirim kepada penjual.</p>
+  </div>
+</aside>
+
+
+<div class="account-modal-backdrop" id="accountModal" aria-hidden="true">
+  <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="account-close" type="button" onclick="closeAuthModal()" aria-label="Tutup">×</button>
+    <div class="eyebrow">EGERIA NETWORK / ACCOUNT</div>
+    <h2 id="accountTitle">Akun <span>.</span></h2>
+
+    <div id="authSignedOut">
+      <p class="account-description" id="authDescription">Masuk untuk menyimpan dan melihat riwayat pesananmu.</p>
+      <form id="authForm">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="nama@email.com">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter">
+        <button class="btn btn-primary account-submit" id="authSubmit" type="submit">Masuk</button>
+      </form>
+      <p class="account-switch"><span id="authSwitchText">Belum punya akun?</span> <button type="button" id="authModeToggle">Daftar</button></p>
+    </div>
+
+    <div id="authSignedIn" hidden>
+      <p class="account-description">Login sebagai <strong id="authUserEmail"></strong></p>
+      <div class="account-history">
+        <div class="account-history-heading">Riwayat pesanan</div>
+        <div id="orderHistory"><p class="account-muted">Memuat riwayat...</p></div>
+      </div>
+      <button class="btn btn-secondary account-submit" type="button" onclick="signOutUser()">Keluar</button>
+    </div>
+    <p class="account-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>

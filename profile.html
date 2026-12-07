@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <title>Profil — Egeria Network</title>
+  <meta name="description" content="Kelola akun dan lihat riwayat pesanan Egeria Network.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">EGERIA<span>.</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="shop.html#packages">Paket Server</a>
+      <a href="shop.html#services">Layanan</a>
+      <a href="shop.html#warranty">Garansi</a>
+      <a class="active" href="profile.html">Profil</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="account-button" href="shop.html">Katalog ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="profile-page">
+  <section class="profile-heading">
+    <div class="container">
+      <div class="eyebrow">EGERIA NETWORK / ACCOUNT</div>
+      <h1>Profil <span>akun.</span></h1>
+      <p>Kelola akun dan pantau pesananmu di Egeria Network.</p>
+    </div>
+  </section>
+
+  <section class="container profile-content">
+    <div class="profile-card" id="profileLoading">
+      <p class="profile-muted">Memeriksa sesi akun...</p>
+    </div>
+
+    <div class="profile-card" id="profileSignedOut" hidden>
+      <div class="profile-card-heading">
+        <span class="profile-kicker">ACCOUNT ACCESS</span>
+        <h2 id="profileFormTitle">Masuk ke akun</h2>
+        <p id="profileFormDescription">Masuk untuk melihat informasi akun dan riwayat pesananmu.</p>
+      </div>
+      <form id="profileAuthForm" class="profile-form">
+        <label for="profileEmail">Email</label>
+        <input id="profileEmail" type="email" autocomplete="email" required placeholder="nama@email.com">
+        <label for="profilePassword">Password</label>
+        <input id="profilePassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter">
+        <button class="btn btn-primary" id="profileSubmit" type="submit">Masuk</button>
+      </form>
+      <p class="profile-switch"><span id="profileSwitchText">Belum punya akun?</span> <button type="button" id="profileModeToggle">Daftar</button></p>
+      <p class="profile-feedback" id="profileFeedback" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="profileSignedIn" hidden>
+      <div class="profile-card profile-user-card">
+        <div class="profile-avatar" aria-hidden="true">E</div>
+        <div class="profile-user-info">
+          <span class="profile-kicker">AKUN AKTIF</span>
+          <h2 id="profileEmailValue">-</h2>
+          <p id="profileCreatedAt" class="profile-muted"></p>
+        </div>
+        <button class="btn btn-secondary profile-logout" id="profileLogout" type="button">Keluar</button>
+      </div>
+
+      <section class="profile-card profile-orders">
+        <div class="profile-orders-heading">
+          <div>
+            <span class="profile-kicker">ORDER ACTIVITY</span>
+            <h2>Riwayat pesanan</h2>
+          </div>
+          <a href="shop.html" class="profile-shop-link">Lihat katalog ↗</a>
+        </div>
+        <div id="profileOrderHistory" class="profile-order-list">
+          <p class="profile-muted">Memuat riwayat...</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="profile-footer">
+  <div class="container"><span>© Egeria Network</span><a href="index.html">Kembali ke beranda ↗</a></div>
+</footer>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://iigyjpsfxzovzahumrjb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_XCdmEx2zt5U1TNJ_4OVPsQ_ct1qhM7g";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const loading = document.getElementById("profileLoading");
+  const signedOut = document.getElementById("profileSignedOut");
+  const signedIn = document.getElementById("profileSignedIn");
+  const feedback = document.getElementById("profileFeedback");
+  const form = document.getElementById("profileAuthForm");
+  const submit = document.getElementById("profileSubmit");
+  let mode = "login";
+  let activeUser = null;
+
+  function setFeedback(message, isError = false) {
+    feedback.textContent = message;
+    feedback.style.color = isError ? "#e87878" : "#83bd91";
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const login = mode === "login";
+    document.getElementById("profileFormTitle").textContent = login ? "Masuk ke akun" : "Buat akun";
+    document.getElementById("profileFormDescription").textContent = login
+      ? "Masuk untuk melihat informasi akun dan riwayat pesananmu."
+      : "Daftar menggunakan email untuk membuat akun Egeria Network.";
+    document.getElementById("profileSwitchText").textContent = login ? "Belum punya akun?" : "Sudah punya akun?";
+    document.getElementById("profileModeToggle").textContent = login ? "Daftar" : "Masuk";
+    document.getElementById("profilePassword").autocomplete = login ? "current-password" : "new-password";
+    submit.textContent = login ? "Masuk" : "Daftar";
+    setFeedback("");
+  }
+
+  function rupiah(value) {
+    return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value) || 0);
+  }
+
+  function renderOrders(orders) {
+    const container = document.getElementById("profileOrderHistory");
+    container.replaceChildren();
+    if (!orders?.length) {
+      const empty = document.createElement("p");
+      empty.className = "profile-muted";
+      empty.textContent = "Belum ada pesanan tersimpan.";
+      container.append(empty);
+      return;
+    }
+
+    for (const order of orders) {
+      const item = document.createElement("article");
+      item.className = "profile-order-item";
+      const details = document.createElement("div");
+      const total = document.createElement("strong");
+      total.textContent = rupiah(order.total);
+      const meta = document.createElement("span");
+      const count = Array.isArray(order.items)
+        ? order.items.reduce((sum, product) => sum + Number(product.quantity || 0), 0)
+        : 0;
+      const date = new Date(order.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+      meta.textContent = `${count} item · ${date}`;
+      details.append(total, meta);
+      const status = document.createElement("span");
+      status.className = "profile-order-status";
+      status.textContent = order.status || "pending";
+      item.append(details, status);
+      container.append(item);
+    }
+  }
+
+  async function loadOrders(user) {
+    const container = document.getElementById("profileOrderHistory");
+    container.innerHTML = '<p class="profile-muted">Memuat riwayat...</p>';
+    const { data, error } = await supabase
+      .from("orders")
+      .select("id, items, total, status, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (error) {
+      container.innerHTML = '<p class="profile-muted">Riwayat belum dapat dimuat. Pastikan tabel orders sudah dibuat di Supabase.</p>';
+      return;
+    }
+    renderOrders(data);
+  }
+
+  async function renderProfile(user) {
+    activeUser = user;
+    loading.hidden = true;
+    signedOut.hidden = Boolean(user);
+    signedIn.hidden = !user;
+    if (!user) return;
+    document.getElementById("profileEmailValue").textContent = user.email || "Akun Egeria";
+    const created = user.created_at ? new Date(user.created_at).toLocaleDateString("id-ID", { dateStyle: "long" }) : "";
+    document.getElementById("profileCreatedAt").textContent = created ? `Bergabung sejak ${created}` : "";
+    await loadOrders(user);
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = document.getElementById("profileEmail").value.trim();
+    const password = document.getElementById("profilePassword").value;
+    submit.disabled = true;
+    submit.textContent = mode === "login" ? "Memproses..." : "Mendaftarkan...";
+    try {
+      if (mode === "login") {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await renderProfile(data.user);
+      } else {
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data.session) {
+          await renderProfile(data.user);
+        } else {
+          setFeedback("Pendaftaran berhasil. Periksa email untuk verifikasi sebelum masuk.");
+        }
+      }
+    } catch (error) {
+      setFeedback(error.message || "Autentikasi gagal. Coba lagi.", true);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = mode === "login" ? "Masuk" : "Daftar";
+    }
+  });
+
+  document.getElementById("profileModeToggle").addEventListener("click", () => setMode(mode === "login" ? "signup" : "login"));
+  document.getElementById("profileLogout").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    document.getElementById("profilePassword").value = "";
+    setMode("login");
+    await renderProfile(null);
+  });
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (session?.user?.id !== activeUser?.id) renderProfile(session?.user ?? null);
+  });
+
+  const { data, error } = await supabase.auth.getSession();
+  if (error) {
+    loading.textContent = "Sesi akun tidak dapat diperiksa. Muat ulang halaman.";
+  } else {
+    await renderProfile(data.session?.user ?? null);
+  }
+</script>
+</body>
+</html>
