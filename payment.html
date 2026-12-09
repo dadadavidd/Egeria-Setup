@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <title>Payment — Egeria Network</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #191a1e;
+      --surface-2: #202126;
+      --border: #303137;
+      --text: #f2f2f3;
+      --muted: #92939b;
+      --accent: #e53945;
+      --accent-hover: #ff4b57;
+      --success: #35c98a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      opacity: .07;
+      filter: blur(150px);
+      border-radius: 50%;
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .navbar {
+      height: 76px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: min(100% - 40px, 1050px);
+      margin: auto;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 23px;
+      color: white;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    main {
+      padding: 55px 0 90px;
+      position: relative;
+    }
+
+    .heading {
+      margin-bottom: 32px;
+      animation: fadeUp .65s ease both;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 43px);
+      letter-spacing: -1.8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 9px;
+      font-size: 14px;
+    }
+
+    .payment-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .panel:nth-child(2) {
+      animation-delay: .12s;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .item-detail {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .total-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .total {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 25px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .qris-wrapper {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      width: min(100%, 260px);
+      margin: 0 auto;
+    }
+
+    .qris-wrapper img {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .qris-placeholder {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    .qris-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 15px;
+    }
+
+    .payment-total {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+      margin-top: 22px;
+    }
+
+    .payment-total small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .payment-total strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 25px;
+    }
+
+    /* CUSTOMER INFORMATION */
+    .customer-fields {
+      margin-top: 22px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .field-group input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .field-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .field-group input::placeholder {
+      color: var(--muted);
+    }
+
+    .upload-area {
+      margin-top: 22px;
+    }
+
+    .upload-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .upload-box {
+      border: 1px dashed #55565e;
+      background: var(--surface-2);
+      padding: 22px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #292126;
+    }
+
+    .upload-box strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .upload-box small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #proofInput {
+      display: none;
+    }
+
+    .preview {
+      display: none;
+      margin-top: 13px;
+      position: relative;
+    }
+
+    .preview img {
+      max-width: 100%;
+      max-height: 230px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .remove-proof {
+      display: block;
+      margin-top: 8px;
+      background: none;
+      color: #ff6973;
+      border: 0;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .confirm-button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      padding: 15px;
+      margin-top: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .confirm-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px #e5394530;
+    }
+
+    .confirm-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .note {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-top: 13px;
+      text-align: center;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 50px 20px;
+      display: none;
+    }
+
+    .empty h2 {
+      margin-bottom: 10px;
+    }
+
+    .empty p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .empty a {
+      color: white;
+      text-decoration: none;
+      background: var(--accent);
+      padding: 11px 18px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      background: #25262b;
+      border: 1px solid var(--border);
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 10;
+      transition: .3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 #35c98a55; }
+      50% { box-shadow: 0 0 0 9px #35c98a00; }
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding-top: 35px;
+      }
+
+      .payment-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">EGERIA<span>.</span></a>
+      <a class="back-link" href="index.html">← Kembali ke halaman utama</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="heading">
+      <div class="eyebrow">EGREIA NETWORK / CHECKOUT</div>
+      <h1>Complete your order.</h1>
+      <p class="subtitle">Selesaikan pembayaran untuk melanjutkan pesananmu.</p>
+    </div>
+
+    <section class="payment-layout" id="paymentLayout">
+      <div class="panel">
+        <h2 class="panel-title">Ringkasan Pesanan</h2>
+        <div class="order-list" id="orderList"></div>
+
+        <div class="total-row">
+          <span>Total pembayaran</span>
+          <strong class="total" id="orderTotal">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Pembayaran QRIS</h2>
+
+        <div class="qris-wrapper">
+          <img
+            src="assets/qris.jpeg"
+            alt="QRIS Egeria Network"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+          <div class="qris-placeholder" style="display:none">
+            QRIS belum dipasang.<br>
+            Letakkan gambar di assets/qris.png
+          </div>
+        </div>
+
+        <p class="qris-caption">
+          Scan QRIS menggunakan aplikasi pembayaran pilihanmu.
+        </p>
+
+        <div class="payment-total">
+          <small>Total yang harus dibayar</small>
+          <strong id="paymentTotal">Rp0</strong>
+        </div>
+
+        <!-- CUSTOMER INFORMATION -->
+        <div class="customer-fields">
+          <div class="field-group">
+            <label for="customerName">Nama pelanggan</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Masukkan nama kamu"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="customerPhone">Nomor WhatsApp</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="Contoh: 081234567890"
+              autocomplete="tel"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="upload-area">
+          <label class="upload-label">Bukti Transfer</label>
+
+          <label class="upload-box" for="proofInput">
+            <strong>＋ Pilih bukti pembayaran</strong>
+            <small>Format JPG, PNG, atau WEBP. Maksimal 5 MB.</small>
+          </label>
+
+          <input
+            type="file"
+            id="proofInput"
+            accept="image/png,image/jpeg,image/webp"
+          >
+
+          <div class="preview" id="preview">
+            <img id="previewImage" alt="Preview bukti transfer">
+            <button class="remove-proof" id="removeProof" type="button">
+              Hapus gambar
+            </button>
+          </div>
+        </div>
+
+        <button class="confirm-button" id="confirmButton" disabled>
+          Konfirmasi via WhatsApp ↗
+        </button>
+
+        <p class="note">
+          Pembayaran akan diperiksa secara manual oleh admin.
+          Pesanan belum dianggap lunas sebelum dikonfirmasi.
+        </p>
+      </div>
+    </section>
+
+    <section class="empty" id="emptyState">
+      <h2>Keranjang kamu kosong.</h2>
+      <p>Tambahkan layanan terlebih dahulu sebelum melakukan pembayaran.</p>
+      <a href="index.html">Kembali ke layanan</a>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =====================================
+    // CONFIGURATION
+    // =====================================
+
+    const WHATSAPP_NUMBER = "628XXXXXXXXXX";
+    const CART_KEY = "egeria_cart";
+
+    // =====================================
+    // ORDER DATA
+    // =====================================
+
+    const rupiah = value =>
+      "Rp" + Number(value).toLocaleString("id-ID");
+
+    let cart = [];
+
+    try {
+      const savedCart = JSON.parse(
+        localStorage.getItem(CART_KEY) || "[]"
+      );
+
+      if (Array.isArray(savedCart)) {
+        cart = savedCart.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          Number.isFinite(Number(item.price)) &&
+          Number.isFinite(Number(item.quantity)) &&
+          Number(item.price) >= 0 &&
+          Number(item.quantity) > 0
+        );
+      }
+    } catch {
+      cart = [];
+    }
+
+    const orderList = document.getElementById("orderList");
+    const orderTotal = document.getElementById("orderTotal");
+    const paymentTotal = document.getElementById("paymentTotal");
+    const paymentLayout = document.getElementById("paymentLayout");
+    const emptyState = document.getElementById("emptyState");
+
+    const total = cart.reduce(
+      (sum, item) => sum + Number(item.price) * Number(item.quantity),
+      0
+    );
+
+    function renderOrder() {
+      if (!cart.length) {
+        paymentLayout.style.display = "none";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "item-name";
+        name.textContent = item.name;
+
+        const detail = document.createElement("div");
+        detail.className = "item-detail";
+        detail.textContent =
+          `${item.quantity} × ${rupiah(item.price)}`;
+
+        const price = document.createElement("div");
+        price.className = "item-price";
+        price.textContent = rupiah(
+          Number(item.price) * Number(item.quantity)
+        );
+
+        info.append(name, detail);
+        row.append(info, price);
+        orderList.appendChild(row);
+      });
+
+      orderTotal.textContent = rupiah(total);
+      paymentTotal.textContent = rupiah(total);
+    }
+
+    renderOrder();
+
+    // =====================================
+    // PROOF UPLOAD
+    // =====================================
+
+    const proofInput = document.getElementById("proofInput");
+    const preview = document.getElementById("preview");
+    const previewImage = document.getElementById("previewImage");
+    const confirmButton = document.getElementById("confirmButton");
+
+    let proofFile = null;
+    let previewUrl = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    proofInput.addEventListener("change", () => {
+      const file = proofInput.files[0];
+
+      if (!file) return;
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        showToast("Format gambar tidak didukung.");
+        proofInput.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("Ukuran gambar maksimal 5 MB.");
+        proofInput.value = "";
+        return;
+      }
+
+      proofFile = file;
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+      previewUrl = URL.createObjectURL(file);
+      previewImage.src = previewUrl;
+
+      preview.style.display = "block";
+      confirmButton.disabled = false;
+    });
+
+    document.getElementById("removeProof").addEventListener("click", () => {
+      proofFile = null;
+      proofInput.value = "";
+      preview.style.display = "none";
+      confirmButton.disabled = true;
+
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
+    });
+
+    // =====================================
+    // WHATSAPP CONFIRMATION
+    // =====================================
+
+    function createOrderMessage() {
+      const orderId = "EGR-" +
+        Date.now().toString().slice(-9);
+
+      const customerName =
+        document.getElementById("customerName").value.trim();
+
+      const customerPhone =
+        document.getElementById("customerPhone").value.trim();
+
+      let message = `HALO EGERIA NETWORK!\n`;
+      message += `Saya ingin mengonfirmasi pembayaran pesanan.\n\n`;
+
+      message += `ID Pesanan: ${orderId}\n`;
+      message += `Nama Pelanggan: ${customerName}\n`;
+      message += `Nomor WhatsApp: ${customerPhone}\n\n`;
+
+      message += `DETAIL PESANAN:\n`;
+
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name}\n`;
+        message += `   Jumlah: ${item.quantity}\n`;
+        message += `   Harga: ${rupiah(item.price * item.quantity)}\n\n`;
+      });
+
+      message += `TOTAL: ${rupiah(total)}\n\n`;
+      message += `Saya telah mengunggah bukti pembayaran. Mohon diperiksa.`;
+
+      return message;
+    }
+
+    confirmButton.addEventListener("click", async () => {
+      if (!cart.length || !proofFile) return;
+
+      const customerName =
+        document.getElementById("customerName").value.trim();
+
+      const customerPhone =
+        document.getElementById("customerPhone").value.trim();
+
+      if (!customerName) {
+        showToast("Masukkan nama pelanggan terlebih dahulu.");
+        document.getElementById("customerName").focus();
+        return;
+      }
+
+      if (!customerPhone) {
+        showToast("Masukkan nomor WhatsApp terlebih dahulu.");
+        document.getElementById("customerPhone").focus();
+        return;
+      }
+
+      if (!/^[0-9+()\-\s]{8,20}$/.test(customerPhone)) {
+        showToast("Format nomor WhatsApp tidak valid.");
+        document.getElementById("customerPhone").focus();
+        return;
+      }
+
+      const message = createOrderMessage();
+
+      confirmButton.disabled = true;
+      confirmButton.textContent = "Menyiapkan konfirmasi...";
+
+      try {
+        const shareData = {
+          title: "Bukti Pembayaran Egeria",
+          text: message,
+          files: [proofFile]
+        };
+
+        if (
+          navigator.canShare &&
+          navigator.canShare({ files: [proofFile] }) &&
+          navigator.share
+        ) {
+          await navigator.share(shareData);
+          showToast("Menu berbagi berhasil dibuka.");
+        } else {
+          // Fallback: buka WhatsApp dan unduh bukti
+          const downloadUrl = URL.createObjectURL(proofFile);
+          const link = document.createElement("a");
+
+          link.href = downloadUrl;
+          link.download = proofFile.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(() => URL.revokeObjectURL(downloadUrl), 10000);
+
+          const whatsappUrl =
+            `https://wa.me/${6285143045980}?text=` +
+            encodeURIComponent(message);
+
+          window.open(whatsappUrl, "_blank", "noopener");
+
+          showToast(
+            "Bukti diunduh. Lampirkan gambarnya di WhatsApp."
+          );
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          showToast("Gagal membuka menu berbagi.");
+        }
+      } finally {
+        confirmButton.disabled = false;
+        confirmButton.textContent = "Konfirmasi via WhatsApp ↗";
+      }
+    });
+  </script>
+</body>
+</html>
