@@ -30,3 +30,16 @@ create policy "Users can create their own orders"
 
 -- No client-side update/delete policies are created.
 -- Order status changes should be performed by a trusted admin/backend.
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view own orders"
+ON public.orders
+FOR SELECT
+TO authenticated
+USING ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Users can create own orders"
+ON public.orders
+FOR INSERT
+TO authenticated
+WITH CHECK ((SELECT auth.uid()) = user_id);
