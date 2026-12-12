@@ -3,6 +3,8 @@ const SUPABASE_KEY = "sb_publishable_XCdmEx2zt5U1TNJ_4OVPsQ_ct1qhM7g";
 
 let supabasePromise = null;
 
+console.log("Loaded script.js");
+
 export async function getSupabase() {
   if (!supabasePromise) {
     supabasePromise = import("https://esm.sh/@supabase/supabase-js@2")
@@ -53,7 +55,18 @@ export async function saveOrderRecord(cartItems) {
   return true;
 }
 
-const { data, error } = await supabase
-  .from("orders")
-  .select("id, items, total, status, created_at")
-  .eq("user_id", currentUser.id);
+export async function getOrderHistory(userId) {
+  if (!userId) return [];
+
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select("id, items, total, status, created_at")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+
+  return data || [];
+}

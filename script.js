@@ -4,6 +4,8 @@ import { getSupabase, formatRupiah } from "./supabase-client.js";
 // PRODUCT DATA
 // ==========================================
 
+console.log("Loaded script.js");
+
 const categories = [
   { id: "core", name: "Core Server System" },
   { id: "world", name: "World & Configuration" },
